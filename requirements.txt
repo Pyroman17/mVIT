@@ -1,0 +1,5 @@
+-r scripts/baseliner/metaplasia_inference/requirements.txt
+torch==2.5.1
+torchvision==0.20.1
+timm==1.0.26
+matplotlib>=3.7

@@ -1,0 +1,39 @@
+{
+  "General": {
+    "device": "cuda",
+    "seed": 42,
+    "batch_size": 8,
+    "num_workers": 4,
+    "output_dir": "./output/metaplasia_dataset_meta_no33_merged_11_22"
+  },
+  "Model": {
+    "num_classes": 2,
+    "mae_ckpt": "../../../models/ENDOViT/endovit_seg.pth",
+    "finetune_ckpt": "",
+    "drop_path": 0.1,
+    "reinit_n_layers": -1,
+    "mae_weight_decay": 0.0,
+    "mae_layer_decay": 0.65,
+    "freeze_layers": -1
+  },
+  "Training": {
+    "base_lr": 0.0005,
+    "min_lr": 0.000001,
+    "weight_decay": 0.05,
+    "warmup_epochs": 2,
+    "epochs": 20,
+    "use_amp": true
+  },
+  "Dataset": {
+    "format": "yolo_polygon",
+    "root": "../../../data/dataset_meta_no33_merged_11_22",
+    "images_dir": "images",
+    "labels_dir": "labels",
+    "img_size": 224,
+    "mean": [0.3464, 0.2280, 0.2228],
+    "std": [0.2520, 0.2128, 0.2093],
+    "split_ratios": [0.7, 0.15, 0.15],
+    "allowed_extensions": [".png", ".jpg", ".jpeg", ".bmp"],
+    "class_names": ["background", "metaplasia 11_22"]
+  }
+}
